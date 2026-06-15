@@ -102,11 +102,6 @@ textarea{resize:vertical;min-height:60px}
 .btn-scan{background:#1a3a5c;color:#7dd3fc;border:1.5px solid #1d4ed8;padding:7px 11px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:inherit;white-space:nowrap}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Stoll Mechanik">
 </head>
 <body>
 
@@ -1271,15 +1266,6 @@ ${etRows?`<h2>Ersatzteile / Material</h2>
 ${a.notizen?`<h2>Notizen</h2><p style="font-size:12px;color:#444;line-height:1.6">${a.notizen}</p>`:''}
 
 <div class="footer">${settings.firma||'stoll mechanik'} · ${settings.adresse||''} · ${settings.tel||''} · ${settings.email||''}</div>
-<script>
-if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('./service-worker.js')
-      .then(r=>console.log('SW registered'))
-      .catch(e=>console.log('SW error',e));
-  });
-}
-</script>
 </body></html>`;
 
   const win=window.open('','_blank','width=800,height=900');
